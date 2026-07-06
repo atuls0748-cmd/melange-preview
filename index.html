@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mélange Wed-Suites | Luxury Wedding Invitations & Room Hampers</title>
+    <!-- Google Fonts for Luxury Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --emerald: #0A3A2F;
+            --gold: #D4AF37;
+            --gold-hover: #AA841C;
+            --ivory: #FDFBF7;
+            --charcoal: #222222;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 58, 47, 0.95);
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .brand-logo {
+            color: var(--ivory);
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            display: block;
+            font-size: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-align: center;
+            margin-top: -2px;
+        }
+
+        nav a {
+            color: var(--ivory);
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .btn-cta {
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--gold);
+            color: var(--emerald);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 58, 47, 0.75), rgba(10, 58, 47, 0.85)), url('https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            color: var(--ivory);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* --- Offerings Section --- */
+        .section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--emerald);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background-color: var(--gold);
+            margin: 0.5rem auto 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.6rem;
+            color: var(--emerald);
+            margin-bottom: 0.75rem;
+        }
+
+        /* --- Interactive Estimator Section --- */
+        .estimator-container {
+            background-color: var(--emerald);
+            color: var(--ivory);
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(10,58,47,0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .qty-display {
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .checkbox-group { grid-template-columns: 1fr; }
+        }
+
+        .checkbox-label {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-label:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .checkbox-label input {
+            margin-right: 1rem;
+            accent-color: var(--gold);
+        }
+
+        .result-box {
+            background: rgba(255,255,255,0.08);
+            border-left: 4px solid var(--gold);
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .result-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-top: 0.5rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #06241E;
+            color: rgba(253, 251, 247, 0.6);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="#" class="brand-logo">
+            MÉLANGE
+            <span>WED-SUITES</span>
+        </a>
+        <nav>
+            <a href="#offerings">Offerings</a>
+            <a href="#estimator">Investment Estimator</a>
+        </nav>
+        <a href="#estimator" class="btn-cta">Book Consultation</a>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section class="hero">
+        <h1>Crafting First Impressions For Your Forever</h1>
+        <p>Bespoke Room Hampers & Luxury Print Invitations tailored meticulously for unforgettable Indian celebrations.</p>
+        <a href="#estimator" class="btn-cta" style="background-color: var(--gold); color: var(--emerald); font-weight:500;">Begin Curating</a>
+    </section>
+
+    <!-- Offerings Grid Layout -->
+    <section class="section" id="offerings">
+        <h2 class="section-title">The Curation Portfolio</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-content">
+                    <h3>Luxury Invite Suites</h3>
+                    <p>Heirloom-grade physical presentation configurations featuring modern translucent acrylic inserts, hand-poured wax emblems, and velvet structural keepsake boxes.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Bespoke Room Hampers</h3>
+                    <p>Impeccable structural trays and premium trunks packed elegantly with gourmet global items, artisanal provisions, bespoke wellness curations, and morning-after functional amenities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Budget App Section -->
+    <section class="section" style="background-color: #F4F0E6;" id="estimator">
+        <h2 class="section-title">Design & Scope Estimator</h2>
+        
+        <div class="estimator-container">
+            <!-- Quantity Slider -->
+            <div class="form-group">
+                <label for="quantity">Estimated Guest/Room Count Suite: <span id="qtyValue" class="qty-display">50</span> Suites</label>
+                <input type="range" id="quantity" min="25" max="500" value="50" step="5" oninput="calculateBudget()">
+                <small style="color: rgba(253,251,247,0.5);">*Mélange operates with a strict production minimum of 25 bespoke sets.</small>
+            </div>
+
+            <!-- Invitation Config Options -->
+            <div class="form-group">
+                <label>Select Invitation Configuration:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="inviteDigital" onchange="calculateBudget()"> Digital & Video E-vites Only
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="invitePrint" checked onchange="calculateBudget()"> Luxury Boxed Print Suite
+                    </label>
+                </div>
+            </div>
+
+            <!-- Hamper Config Options -->
+            <div class="form-group">
+                <label>Select Hamper Curation Tier:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="radio" name="hamperTier" id="hamperNone" onchange="calculateBudget()"> No Hampers Required
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="radio" name="hamperTier" id="hamperClassic" onchange="calculateBudget()"> Classic Essential Tier
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="radio" name="hamperTier" id="hamperPremium" checked onchange="calculateBudget()"> Premium Curated Tier
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="radio" name="hamperTier" id="hamperElite" onchange="calculateBudget()"> Elite Luxury Trunk Tier
+                    </label>
+                </div>
+            </div>
+
+            <!-- Calculation Live Output display element -->
+            <div class="result-box">
+                <p style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">Estimated Structural Investment Portfolio</p>
+                <div class="result-price" id="budgetRange">₹1,10,000 - ₹1,75,000</div>
+                <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.7;">Pricing subject to raw element seasonal sourcing and weight logistics.</p>
+                <a href="mailto:design@melangewedsuites.com?subject=Mélange%20Design%20Consultation%20Inquiry" class="btn-cta" style="display:inline-block; margin-top:1.5rem; background: var(--gold); color:var(--emerald);">Secure Your Production Dates</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area Summary -->
+    <footer>
+        <p>&copy; 2026 MÉLANGE WED-SUITES. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        function calculateBudget() {
+            const qty = parseInt(document.getElementById('quantity').value);
+            document.getElementById('qtyValue').innerText = qty;
+
+            let minPerUnit = 0;
+            let maxPerUnit = 0;
+            let flatFees = 0;
+
+            // Invitation logic parameters
+            if (document.getElementById('inviteDigital').checked) {
+                flatFees += 5000; // Flat price setup for digital items
+            }
+            if (document.getElementById('invitePrint').checked) {
+                minPerUnit += 1500;
+                maxPerUnit += 3500;
+            }
+
+            // Hamper array tier evaluations
+            if (document.getElementById('hamperClassic').checked) {
+                minPerUnit += 1200;
+                maxPerUnit += 1800;
+            } else if (document.getElementById('hamperPremium').checked) {
+                minPerUnit += 2200;
+                maxPerUnit += 3500;
+            } else if (document.getElementById('hamperElite').checked) {
+                minPerUnit += 4500;
+                maxPerUnit += 7000;
+            }
+
+            // Calculate totals
+            const totalMin = (qty * minPerUnit) + flatFees;
+            const totalMax = (qty * maxPerUnit) + flatFees;
+
+            // Format numbers to Indian Currency Locale (Lakhs format)
+            const formatter = new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            });
+
+            if(minPerUnit === 0 && flatFees === 0) {
+                document.getElementById('budgetRange').innerText = "Please select configuration items.";
+            } else {
+                document.getElementById('budgetRange').innerText = `${formatter.format(totalMin)} - ${formatter.format(totalMax)}`;
+            }
+        }
+
+        // Initialize math engine on first run window load execution
+        window.onload = calculateBudget;
+    </script>
+</body>
+</html>
